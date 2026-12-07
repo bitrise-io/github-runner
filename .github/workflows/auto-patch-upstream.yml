@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   patch-and-tag:
-    runs-on: ubuntu-latest
+    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
+    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
     steps:
       - name: Checkout repo with full history and tags
         uses: actions/checkout@v4

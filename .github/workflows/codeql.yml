@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
 
 
-    # CodeQL runs on ubuntu-latest, windows-latest, and macos-latest
-    runs-on: ubuntu-latest
+    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
+    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
 
     steps:
     - name: Checkout repository
