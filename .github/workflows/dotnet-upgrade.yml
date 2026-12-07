@@ -7,7 +7,8 @@ on:
 
 jobs:
   dotnet-update:
-    runs-on: ubuntu-latest
+    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
+    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
     outputs:
       SHOULD_UPDATE: ${{ steps.fetch_latest_version.outputs.SHOULD_UPDATE }}
       BRANCH_EXISTS: ${{ steps.fetch_latest_version.outputs.BRANCH_EXISTS }}
@@ -87,7 +88,8 @@ jobs:
   create-pr:
     needs: [dotnet-update]
     if: ${{ needs.dotnet-update.outputs.SHOULD_UPDATE == 1 && needs.dotnet-update.outputs.BRANCH_EXISTS == 0 }}
-    runs-on: ubuntu-latest
+    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
+    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
     steps:
       - uses: actions/checkout@v6
         with:
