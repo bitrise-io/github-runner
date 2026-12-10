@@ -9,8 +9,7 @@ on:
 jobs:
   check:
     if: startsWith(github.ref, 'refs/heads/releases/') || github.ref == 'refs/heads/main'
-    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
-    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
 
@@ -53,8 +52,7 @@ jobs:
         runtime: [ linux-x64, osx-arm64 ]
         include:
         - runtime: linux-x64
-          # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
-          os: "bitrise_pool_name:Build Platform GitHub Actions Runners"
+          os: ubuntu-latest
           devScript: ./dev.sh
 
         - runtime: osx-arm64
@@ -103,8 +101,7 @@ jobs:
 
   release:
     needs: build
-    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
-    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
+    runs-on: ubuntu-latest
     steps:
 
     - uses: actions/checkout@v6
