@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   patch-and-tag:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners are blocked by the org IP allow list, so git push fails there.
+    runs-on: bitrise-runner-github-runner-release
     steps:
       - name: Checkout repo with full history and tags
         uses: actions/checkout@v4
@@ -148,5 +149,6 @@ jobs:
           echo "Failed: ${FAILED}"
 
           if [ "${FAILED}" -gt 0 ]; then
-            echo "::warning::${FAILED} tag(s) failed to patch. Check the log above for details."
+            echo "::error::${FAILED} tag(s) failed to patch. Check the log above for details."
+            exit 1
           fi
