@@ -19,7 +19,8 @@ on:
 
 jobs:
   dependency-status:
-    runs-on: ubuntu-latest
+    # The org IP allow list blocks GitHub-hosted runners; this pool's IPs are allowed.
+    runs-on: "bitrise_pool_name:Build Platform GitHub Actions Runners"
     outputs:
       node20-status: ${{ steps.check-versions.outputs.node20-status }}
       node24-status: ${{ steps.check-versions.outputs.node24-status }}
